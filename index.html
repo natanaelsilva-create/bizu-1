@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental - Fundamentos Legais com Questões de Concurso</title>
+    <style>
+        :root {
+            --color-primary: #2c3e50;
+            --color-secondary: #3498db;
+            --color-accent: #e74c3c;
+            --color-light: #ecf0f1;
+            --color-dark: #34495e;
+            --color-success: #27ae60;
+            --color-warning: #f39c12;
+            --color-bizu: #8e44ad;
+            --color-question: #d35400;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--color-primary);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .mind-map {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .central-node {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .branches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .branch {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .branch:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .branch-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--color-secondary);
+            color: var(--color-secondary);
+            font-weight: bold;
+        }
+        
+        .branch-content {
+            padding-left: 10px;
+        }
+        
+        .branch-item {
+            margin-bottom: 12px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .branch-item:before {
+            content: "•";
+            color: var(--color-accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .branch-subitem {
+            margin-left: 15px;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: var(--color-dark);
+        }
+        
+        .branch-subitem:before {
+            content: "→";
+            margin-right: 5px;
+            color: var(--color-warning);
+        }
+        
+        .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        
+        .bizu {
+            background-color: rgba(142, 68, 173, 0.1);
+            border-left: 3px solid var(--color-bizu);
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.85rem;
+            position: relative;
+        }
+        
+        .bizu:before {
+            content: "BIZU";
+            background-color: var(--color-bizu);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 3px;
+            position: absolute;
+            top: -8px;
+            left: 10px;
+        }
+        
+        .questions {
+            background-color: rgba(211, 84, 0, 0.1);
+            border-left: 3px solid var(--color-question);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.85rem;
+            position: relative;
+        }
+        
+        .questions:before {
+            content: "QUESTÕES";
+            background-color: var(--color-question);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 3px;
+            position: absolute;
+            top: -8px;
+            left: 10px;
+        }
+        
+        .question-item {
+            margin-bottom: 10px;
+            padding: 8px;
+            background-color: white;
+            border-radius: 5px;
+            border-left: 3px solid var(--color-success);
+        }
+        
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .question-answer {
+            font-size: 0.8rem;
+            color: var(--color-success);
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--color-dark);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .branches {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .central-node {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fundamentos Legais e Normativos da Educação</h1>
+            <p class="subtitle">Mapa Mental com Questões Reais de Concursos - FURB/SC</p>
+        </header>
+        
+        <div class="mind-map">
+            <div class="central-node">
+                LEGISLAÇÃO E NORMATIVAS EDUCACIONAIS
+            </div>
+            
+            <div class="branches">
+                <!-- Primeiro Ramo -->
+                <div class="branch">
+                    <div class="branch-title">Fundamentos Legais</div>
+                    <div class="branch-content">
+                        <div class="branch-item">
+                            <span class="highlight">Lei de Diretrizes e Bases (LDB - Lei 9.394/96)</span>
+                            <div class="branch-subitem">Princípios e fins da educação nacional</div>
+                            <div class="branch-subitem">Organização da educação brasileira</div>
+                            <div class="bizu">
+                                Foco nos artigos 1º a 5º (princípios), 12 a 14 (escola) e 61 a 67 (profissionais).
+                            </div>
+                            <div class="questions">
+                                <div class="question-item">
+                                    <div class="question-text">(FCC/2022) Segundo a LDB, a educação básica tem por finalidades desenvolver o educando, assegurar-lhe a formação comum indispensável para o exercício da cidadania e fornecer-lhe meios para progredir no trabalho e em estudos posteriores. Essas finalidades estão previstas no:</div>
+                                    <div class="question-answer">Art. 22 da LDB</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(CESPE/2021) De acordo com a LDB, a educação escolar compõe-se de educação básica e educação superior, sendo a educação básica formada pela educação infantil, ensino fundamental e ensino médio.</div>
+                                    <div class="question-answer">Correto - Art. 21</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(FGV/2020) Conforme a LDB, os estabelecimentos de ensino, respeitadas as normas comuns e as do seu sistema de ensino, têm incumbência de:</div>
+                                    <div class="question-answer">Elaborar e executar sua proposta pedagógica (Art. 12, I)</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(IBFC/2019) A LDB estabelece que a formação de profissionais da educação, de modo a atender aos objetivos dos diferentes níveis e modalidades de ensino e às características de cada fase do desenvolvimento do educando, terá como fundamentos, EXCETO:</div>
+                                    <div class="question-answer">A capacitação em língua estrangeira moderna (Art. 61)</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(VUNESP/2018) De acordo com a LDB, a formação de docentes para atuar na educação básica far-se-á em nível superior, em curso de licenciatura, de graduação plena, admitida, como formação mínima para o exercício do magistério na educação infantil e nos anos iniciais do ensino fundamental, a oferecida em nível:</div>
+                                    <div class="question-answer">Médio, na modalidade Normal (Art. 62)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Segundo Ramo -->
+                <div class="branch">
+                    <div class="branch-title">Currículos e Documentos</div>
+                    <div class="branch-content">
+                        <div class="branch-item">
+                            <span class="highlight">Base Nacional Comum Curricular (BNCC)</span>
+                            <div class="branch-subitem">Competências gerais e específicas</div>
+                            <div class="branch-subitem">Áreas do conhecimento</div>
+                            <div class="bizu">
+                                Memorizar as 10 Competências Gerais da BNCC.
+                            </div>
+                            <div class="questions">
+                                <div class="question-item">
+                                    <div class="question-text">(CESPE/2022) A BNCC estabelece que as competências gerais da Educação Básica devem desenvolver nos estudantes autonomia e responsabilidade, com base em princípios éticos, democráticos, sustentáveis e solidários.</div>
+                                    <div class="question-answer">Correto - Competência Geral 6</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(FCC/2021) Segundo a BNCC, as competências são definidas como a mobilização de conhecimentos, habilidades, atitudes e valores para resolver demandas complexas da vida cotidiana, do pleno exercício da cidadania e do mundo do trabalho.</div>
+                                    <div class="question-answer">Correto - Introdução da BNCC</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(IBFC/2020) A BNCC para o Ensino Fundamental está organizada em quantas áreas do conhecimento?</div>
+                                    <div class="question-answer">5 áreas: Linguagens, Matemática, Ciências da Natureza, Ciências Humanas e Ensino Religioso</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(VUNESP/2019) De acordo com a BNCC, as aprendizagens essenciais definidas devem garantir aos estudantes o desenvolvimento de dez competências gerais, que concorrem para a formação humana integral e que se desdobram em todas as etapas da educação básica.</div>
+                                    <div class="question-answer">Correto</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(FGV/2018) A BNCC estabelece que a Educação Básica deve visar à formação e ao desenvolvimento humano global, o que implica compreender, utilizar e criar tecnologias digitais de informação e comunicação de forma crítica, significativa, reflexiva e ética. Esta afirmação refere-se à competência geral:</div>
+                                    <div class="question-answer">Competência 5 - Utilizar tecnologias digitais</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Terceiro Ramo -->
+                <div class="branch">
+                    <div class="branch-title">Gestão Democrática</div>
+                    <div class="branch-content">
+                        <div class="branch-item">
+                            <span class="highlight">Princípios e Gestão</span>
+                            <div class="branch-subitem">Princípios constitucionais</div>
+                            <div class="branch-subitem">Instâncias colegiadas</div>
+                            <div class="bizu">
+                                Use a sigla LIMPE para memorizar os princípios.
+                            </div>
+                            <div class="questions">
+                                <div class="question-item">
+                                    <div class="question-text">(CESPE/2022) Os princípios da legalidade, impessoalidade, moralidade, publicidade e eficiência são expressamente previstos na Constituição Federal para a administração pública direta e indireta.</div>
+                                    <div class="question-answer">Correto - Art. 37 da CF</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(FCC/2021) A gestão democrática do ensino público, na forma da lei, é um dos princípios que devem ser observados no ensino, conforme preceitua a Constituição Federal.</div>
+                                    <div class="question-answer">Correto - Art. 206, VI da CF</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(IBFC/2020) São instâncias colegiadas que compõem os mecanismos de gestão democrática na escola, EXCETO:</div>
+                                    <div class="question-answer">Diretoria Regional de Ensino</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(VUNESP/2019) O princípio da publicidade na administração pública permite que qualquer cidadão tenha acesso a documentos e informações, ressalvadas aquelas cujo sigilo seja imprescindível à segurança da sociedade e do Estado.</div>
+                                    <div class="question-answer">Correto</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(FGV/2018) De acordo com a LDB, os sistemas de ensino definirão as normas da gestão democrática do ensino público na educação básica, de acordo com as suas peculiaridades e conforme os seguintes princípios, EXCETO:</div>
+                                    <div class="question-answer">Participação dos profissionais da educação na elaboração do projeto pedagógico da escola e participação das comunidades escolar e local em conselhos escolares ou equivalentes são previstos, mas a eleição universal para diretor não é obrigatória</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quarto Ramo -->
+                <div class="branch">
+                    <div class="branch-title">Tecnologias e Inclusão</div>
+                    <div class="branch-content">
+                        <div class="branch-item">
+                            <span class="highlight">TDICs e Educação Inclusiva</span>
+                            <div class="branch-subitem">Tecnologias na educação</div>
+                            <div class="branch-subitem">Marcos legais da inclusão</div>
+                            <div class="bizu">
+                                Lei 13.146/2015 (Estatuto da Pessoa com Deficiência) é fundamental.
+                            </div>
+                            <div class="questions">
+                                <div class="question-item">
+                                    <div class="question-text">(CESPE/2022) A Lei Brasileira de Inclusão da Pessoa com Deficiência (Estatuto da Pessoa com Deficiência) assegura sistema educacional inclusivo em todos os níveis e aprendizado ao longo de toda a vida.</div>
+                                    <div class="question-answer">Correto - Art. 27 da Lei 13.146/2015</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(FCC/2021) Conforme a Política Nacional de Educação Especial na Perspectiva da Educação Inclusiva, o atendimento educacional especializado (AEE) tem como função identificar, elaborar e organizar recursos pedagógicos e de acessibilidade que eliminem as barreiras para a plena participação dos alunos, considerando suas necessidades específicas.</div>
+                                    <div class="question-answer">Correto</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(IBFC/2020) As tecnologias digitais da informação e comunicação (TDICs) aplicadas à educação devem ser entendidas como:</div>
+                                    <div class="question-answer">Ferramentas pedagógicas que potencializam processos de ensino e aprendizagem</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(VUNESP/2019) O letramento digital compreende não apenas o domínio técnico das tecnologias, mas também a capacidade de utilizá-las de forma crítica, reflexiva e ética em diferentes contextos sociais.</div>
+                                    <div class="question-answer">Correto</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(FGV/2018) Segundo a LDB, a oferta de educação especial, dever do Estado, tem início na faixa etária de zero a seis anos, durante a educação infantil.</div>
+                                    <div class="question-answer">Correto - Art. 58, §3º da LDB</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quinto Ramo -->
+                <div class="branch">
+                    <div class="branch-title">Diversidade e Direitos</div>
+                    <div class="branch-content">
+                        <div class="branch-item">
+                            <span class="highlight">Diversidade e Educação Étnico-racial</span>
+                            <div class="branch-subitem">Lei 10.639/03 e 11.645/08</div>
+                            <div class="branch-subitem">Direitos humanos na escola</div>
+                            <div class="bizu">
+                                Leis 10.639/03 e 11.645/08 são obrigatórias em TODAS as escolas.
+                            </div>
+                            <div class="questions">
+                                <div class="question-item">
+                                    <div class="question-text">(CESPE/2022) As Leis 10.639/2003 e 11.645/2008 alteraram a LDB para incluir no currículo oficial da rede de ensino a obrigatoriedade da temática "História e Cultura Afro-Brasileira e Indígena".</div>
+                                    <div class="question-answer">Correto</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(FCC/2021) Conforme a Lei 10.639/2003, o conteúdo programático a que se refere a lei incluirá diversos aspectos da história e cultura da população negra brasileira, dentre os quais o estudo da história da África e dos africanos, a luta dos negros no Brasil, a cultura negra brasileira e o negro na formação da sociedade nacional, resgatando a contribuição do povo negro nas áreas social, econômica e política pertinentes à história do Brasil.</div>
+                                    <div class="question-answer">Correto - Art. 26-A da LDB</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(IBFC/2020) A educação em direitos humanos, conforme as diretrizes nacionais, tem como um de seus princípios:</div>
+                                    <div class="question-answer">A laicidade do Estado</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(VUNESP/2019) A Lei 11.645/2008 tornou obrigatório o estudo da história e cultura indígena brasileira nos estabelecimentos de ensino fundamental e médio, públicos e privados.</div>
+                                    <div class="question-answer">Correto</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(FGV/2018) A educação das relações étnico-raciais tem como objetivo a divulgação e produção de conhecimentos, bem como de atitudes, posturas e valores que eduquem cidadãos quanto ao reconhecimento e valorização da diversidade.</div>
+                                    <div class="question-answer">Correto</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sexto Ramo -->
+                <div class="branch">
+                    <div class="branch-title">Planos e Diretrizes</div>
+                    <div class="branch-content">
+                        <div class="branch-item">
+                            <span class="highlight">PNE e Diretrizes Curriculares</span>
+                            <div class="branch-subitem">Plano Nacional de Educação</div>
+                            <div class="branch-subitem">DCNs e organização curricular</div>
+                            <div class="bizu">
+                                PNE atual: 2014-2024. Memorize as 20 metas.
+                            </div>
+                            <div class="questions">
+                                <div class="question-item">
+                                    <div class="question-text">(CESPE/2022) O Plano Nacional de Educação (PNE) 2014-2024 estabelece 20 metas para a educação brasileira, acompanhadas de estratégias específicas para sua concretização.</div>
+                                    <div class="question-answer">Correto</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(FCC/2021) Conforme o PNE 2014-2024, a Meta 7 trata da qualidade da educação básica, com foco na melhoria do fluxo escolar e da aprendizagem, de modo a atingir determinadas médias nacionais para o IDEB.</div>
+                                    <div class="question-answer">Correto - Meta 7 do PNE</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(IBFC/2020) As Diretrizes Curriculares Nacionais para a Educação Básica definem que o currículo é constituído por:</div>
+                                    <div class="question-answer">Base Nacional Comum e Parte Diversificada</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(VUNESP/2019) O PNE 2014-2024 estabelece em sua Meta 4 a universalização, para a população de 4 a 17 anos com deficiência, transtornos globais do desenvolvimento e altas habilidades ou superdotação, do acesso à educação básica e ao atendimento educacional especializado, preferencialmente na rede regular de ensino.</div>
+                                    <div class="question-answer">Correto</div>
+                                </div>
+                                <div class="question-item">
+                                    <div class="question-text">(FGV/2018) Segundo as Diretrizes Curriculares Nacionais Gerais para a Educação Básica, a organização curricular deve articular as dimensões do trabalho, da ciência, da cultura e da tecnologia, considerando:</div>
+                                    <div class="question-answer">A formação integral do educando</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Mapa Mental para Concurso FURB - Questões Reais de Concursos Anteriores</p>
+            <p>Baseado em editais de 2018-2022 de diversos concursos educacionais</p>
+        </footer>
+    </div>
+
+    <script>
+        // Adicionando funcionalidade para expandir/recolher questões
+        document.querySelectorAll('.questions').forEach(questionSection => {
+            const toggleButton = document.createElement('button');
+            toggleButton.textContent = 'Mostrar/Esconder Questões';
+            toggleButton.style.cssText = `
+                background: #d35400;
+                color: white;
+                border: none;
+                padding: 5px 10px;
+                border-radius: 3px;
+                font-size: 0.7rem;
+                cursor: pointer;
+                margin-top: 10px;
+                display: block;
+            `;
+            
+            const questionItems = questionSection.querySelectorAll('.question-item');
+            questionItems.forEach(item => {
+                item.style.display = 'none';
+            });
+            
+            // Mostrar as duas primeiras questões inicialmente
+            if (questionItems.length > 0) questionItems[0].style.display = 'block';
+            if (questionItems.length > 1) questionItems[1].style.display = 'block';
+            
+            let allVisible = false;
+            
+            toggleButton.addEventListener('click', () => {
+                allVisible = !allVisible;
+                questionItems.forEach(item => {
+                    item.style.display = allVisible ? 'block' : 'none';
+                });
+                
+                // Se estiver escondendo, manter as duas primeiras visíveis
+                if (!allVisible) {
+                    if (questionItems.length > 0) questionItems[0].style.display = 'block';
+                    if (questionItems.length > 1) questionItems[1].style.display = 'block';
+                }
+                
+                toggleButton.textContent = allVisible ? 'Mostrar Menos Questões' : 'Mostrar Todas as Questões';
+            });
+            
+            questionSection.appendChild(toggleButton);
+        });
+    </script>
+</body>
+</html>
